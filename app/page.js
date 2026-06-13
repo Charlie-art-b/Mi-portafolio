@@ -9,17 +9,23 @@ import Projects from "./components/homepage/projects";
 import Skills from "./components/homepage/skills";
 
 async function getData() {
-  const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`)
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch data')
+  if (!personalData.devUsername) {
+    return [];
   }
 
-  const data = await res.json();
+  try {
+    const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`);
 
-  const filtered = data.filter((item) => item?.cover_image).sort(() => Math.random() - 0.5);
+    if (!res.ok) {
+      return [];
+    }
 
-  return filtered;
+    const data = await res.json();
+
+    return data.filter((item) => item?.cover_image).sort(() => Math.random() - 0.5);
+  } catch {
+    return [];
+  }
 };
 
 export default async function Home() {
@@ -33,7 +39,7 @@ export default async function Home() {
       <Skills />
       <Projects />
       <Education />
-      <Blog blogs={blogs} />
+      {blogs.length > 0 && <Blog blogs={blogs} />}
       <ContactSection />
     </div>
   )

@@ -2,17 +2,19 @@ import axios from 'axios';
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
-// Create and configure Nodemailer transporter
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  host: 'smtp.gmail.com',
-  port: 587,
-  secure: false, 
-  auth: {
-    user: process.env.EMAIL_ADDRESS,
-    pass: process.env.GMAIL_PASSKEY, 
-  },
-});
+// Helper function to create transporter dynamically to catch runtime environment errors
+const getTransporter = () => {
+  return nodemailer.createTransport({
+    service: 'gmail',
+    host: 'smtp.gmail.com',
+    port: 587,
+    secure: false, 
+    auth: {
+      user: process.env.EMAIL_ADDRESS,
+      pass: process.env.GMAIL_PASSKEY, 
+    },
+  });
+};
 
 // Helper function to send a message via Telegram
 async function sendTelegramMessage(token, chat_id, message) {
@@ -27,7 +29,7 @@ async function sendTelegramMessage(token, chat_id, message) {
     console.error('Error sending Telegram message:', error.response?.data || error.message);
     return false;
   }
-};
+}
 
 // HTML email template
 const generateEmailTemplate = (name, email, userMessage) => `
@@ -50,7 +52,7 @@ async function sendEmail(payload, message) {
   const { name, email, message: userMessage } = payload;
   
   const mailOptions = {
-    from: "Portfolio", 
+    from: `"Portfolio Contact" <${process.env.EMAIL_ADDRESS}>`, 
     to: process.env.EMAIL_ADDRESS, 
     subject: `New Message From ${name}`, 
     text: message, 
@@ -59,53 +61,70 @@ async function sendEmail(payload, message) {
   };
   
   try {
+    const transporter = getTransporter();
     await transporter.sendMail(mailOptions);
     return true;
   } catch (error) {
     console.error('Error while sending email:', error.message);
     return false;
   }
-};
+}
 
 export async function POST(request) {
   try {
     const payload = await request.json();
     const { name, email, message: userMessage } = payload;
+    
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chat_id = process.env.TELEGRAM_CHAT_ID;
+    const emailAddress = process.env.EMAIL_ADDRESS;
+    const gmailPasskey = process.env.GMAIL_PASSKEY;
 
-    // Validate environment variables
-    if (!token || !chat_id) {
+    const isTelegramConfigured = !!(token && chat_id);
+    const isEmailConfigured = !!(emailAddress && gmailPasskey);
+
+    if (!isTelegramConfigured && !isEmailConfigured) {
       return NextResponse.json({
         success: false,
-        message: 'Telegram token or chat ID is missing.',
+        message: 'No contact method (Telegram or Email) is configured on the server. Please check your environment variables.',
       }, { status: 400 });
     }
 
     const message = `New message from ${name}\n\nEmail: ${email}\n\nMessage:\n\n${userMessage}\n\n`;
 
-    // Send Telegram message
-    const telegramSuccess = await sendTelegramMessage(token, chat_id, message);
+    let telegramSuccess = false;
+    let emailSuccess = false;
 
-    // Send email
-    const emailSuccess = await sendEmail(payload, message);
+    // Send Telegram message if configured
+    if (isTelegramConfigured) {
+      telegramSuccess = await sendTelegramMessage(token, chat_id, message);
+    }
 
-    if (telegramSuccess && emailSuccess) {
+    // Send email if configured
+    if (isEmailConfigured) {
+      emailSuccess = await sendEmail(payload, message);
+    }
+
+    // Return success if at least one configured channel succeeded
+    const didAnySucceed = (isTelegramConfigured && telegramSuccess) || (isEmailConfigured && emailSuccess);
+
+    if (didAnySucceed) {
       return NextResponse.json({
         success: true,
-        message: 'Message and email sent successfully!',
+        message: 'Message sent successfully!',
       }, { status: 200 });
     }
 
     return NextResponse.json({
       success: false,
-      message: 'Failed to send message or email.',
+      message: 'Failed to send message through configured channels. Please check server logs.',
     }, { status: 500 });
+
   } catch (error) {
     console.error('API Error:', error.message);
     return NextResponse.json({
       success: false,
-      message: 'Server error occurred.',
+      message: 'Server error occurred while sending message.',
     }, { status: 500 });
   }
-};
+}

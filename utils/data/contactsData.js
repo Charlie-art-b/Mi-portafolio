@@ -1,11 +1,11 @@
 export const contactsData = {
-    email: 'abusaid7388@gmail.com',
-    phone: '+8801608797655',
-    address: 'Middle Badda, Dhaka, Bangladesh - 1212 ',
-    github: 'https://github.com/said7388',
-    facebook: 'https://www.facebook.com/abusaid.riyaz/',
-    linkedIn: 'https://www.linkedin.com/in/abu-said-bd/',
-    twitter: 'https://twitter.com/said7388',
-    stackOverflow: 'https://stackoverflow.com/users/16840768/abu-said',
-    devUsername: "said7388"
+    email: 'carloarobles535@gmail.com',
+    phone: '+506 6458-2529',
+    address: 'Heredia, Costa Rica',
+    github: 'https://github.com/Charlie-art-b',
+    facebook: '',
+    linkedIn: 'https://www.linkedin.com/in/carlos-robles-montenegro-7696a2334/',
+    twitter: '',
+    stackOverflow: '',
+    devUsername: ''
 }

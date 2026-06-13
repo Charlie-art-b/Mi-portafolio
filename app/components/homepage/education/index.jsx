@@ -1,12 +1,16 @@
-// @flow strict
+"use client";
+
 import { educations } from "@/utils/data/educations";
 import Image from "next/image";
 import { BsPersonWorkspace } from "react-icons/bs";
 import lottieFile from '../../../assets/lottie/study.json';
 import AnimationLottie from "../../helper/animation-lottie";
 import GlowCard from "../../helper/glow-card";
+import { useLanguage } from "@/utils/LanguageContext";
 
 function Education() {
+  const { t, getLocalized, isMounted } = useLanguage();
+
   return (
     <div id="education" className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]">
       <Image
@@ -27,7 +31,7 @@ function Education() {
         <div className="flex  items-center">
           <span className="w-24 h-[2px] bg-[#1a1443]"></span>
           <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
-            Educations
+            {isMounted ? t('education.title') : 'Educación'}
           </span>
           <span className="w-24 h-[2px] bg-[#1a1443]"></span>
         </div>
@@ -44,8 +48,8 @@ function Education() {
           <div>
             <div className="flex flex-col gap-6">
               {
-                educations.map(education => (
-                  <GlowCard key={education.id} identifier={`education-${education.id}`}>
+                educations.map(edu => (
+                  <GlowCard key={edu.id} identifier={`education-${edu.id}`}>
                     <div className="p-3 relative text-white">
                       <Image
                         src="/blur-23.svg"
@@ -56,7 +60,7 @@ function Education() {
                       />
                       <div className="flex justify-center">
                         <p className="text-xs sm:text-sm text-[#16f2b3]">
-                          {education.duration}
+                          {isMounted ? getLocalized(edu.duration) : edu.duration.es}
                         </p>
                       </div>
                       <div className="flex items-center gap-x-8 px-3 py-5">
@@ -65,9 +69,9 @@ function Education() {
                         </div>
                         <div>
                           <p className="text-base sm:text-xl mb-2 font-medium uppercase">
-                            {education.title}
+                            {isMounted ? getLocalized(edu.title) : edu.title.es}
                           </p>
-                          <p className="text-sm sm:text-base">{education.institution}</p>
+                          <p className="text-sm sm:text-base text-gray-300">{edu.institution}</p>
                         </div>
                       </div>
                     </div>
@@ -80,6 +84,6 @@ function Education() {
       </div>
     </div>
   );
-};
+}
 
 export default Education;

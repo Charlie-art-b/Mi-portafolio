@@ -1,52 +1,109 @@
 export const projectsData = [
     {
         id: 1,
-        name: 'AI Powered Financial App',
-        description: "Me and my team built an AI-powered financial mobile application. I have developed API using Express, Typescript, OpenAI, AWS, and MongoDB. Used OTP via AWS SES, Google, and Facebook for the authentication system. Built AI assistants using OpenAI's latest model and trained using our dataset. Voice messages are converted to text using AWS Transcribe. The app fetches data from Google Sheets and generates a PDF term sheet, sent via AWS SES.",
-        tools: ['Express', 'MongoDB', 'OpenAI API', 'AWS SES', 'AWS S3', 'Node Mailer', 'Joi', 'Puppeteer', 'EC2', 'PM2', 'Nginx'],
-        role: 'Backend Developer',
-        code: '',
+        name: {
+            en: 'Accounting System',
+            es: 'Sistema Contable'
+        },
+        description: {
+            en: 'Accounting platform with modules for clients, inventory, assets, and financial reports. Includes journal entries, user management with role-based access control, and data import/export. Developed in direct collaboration with the client under Agile Scrum methodology.',
+            es: 'Plataforma contable con módulos para clientes, inventario, activos y reportes financieros. Incluye asientos contables, gestión de usuarios con control de acceso basado en roles e importación/exportación de datos. Desarrollado en colaboración directa con el cliente bajo metodología Agile Scrum.'
+        },
+        tools: ['Java', 'Spring Boot', 'React', 'MySQL', 'REST API', 'RBAC'],
+        role: {
+            en: 'Full Stack Developer',
+            es: 'Desarrollador Full Stack'
+        },
+        code: 'https://github.com/Charlie-art-b/Accounting-system',
         demo: '',
+        image: '/image/accounting_dashboard.jpg',
+        features: {
+            en: [
+                'Client & inventory management modules',
+                'Journal entries and automated financial reports',
+                'Role-Based Access Control (RBAC) security model',
+                'Direct client collaboration under Agile Scrum framework'
+            ],
+            es: [
+                'Módulos de gestión de clientes e inventario',
+                'Asientos contables y reportes financieros automatizados',
+                'Modelo de seguridad con control de acceso basado en roles (RBAC)',
+                'Colaboración directa con el cliente bajo metodología Agile Scrum'
+            ]
+        }
     },
     {
         id: 2,
-        name: 'Travel Agency App',
-        description: 'I have designed and developed a full-stack web app for 2Expedition, a travel agency in Armenia. I created the UI using NextJS, Typescript, MUI, TailwindCSS, Google Maps, Sun-Editor, and React Slick. The app supports multiple languages and currencies. I developed the API using NestJS, Typescript, MySQL, TypeORM, AWS, and Nodemailer. I deployed the front-end app to AWS Amplify and the back-end app to AWS EC2.',
-        tools: ['NextJS', 'Tailwind CSS', "Google Maps", "NestJS", "TypeScript", "MySQL", "AWS S3", "Sun-Editor", "Gmail Passkey"],
-        role: 'Full Stack Developer',
-        code: '',
-        demo: '',
+        name: {
+            en: 'Travel Agency System',
+            es: 'Sistema de Agencia de Viajes (TeresaRide)'
+        },
+        description: {
+            en: 'This project is a travel agency platform that allows users to book transportation services such as cars and vans, manage reservations, and rate their experience. The system includes both a client interface and an admin dashboard for managing operations.',
+            es: 'Este proyecto es una plataforma de agencia de viajes que permite a los usuarios reservar servicios de transporte (autos y vans), gestionar reservas y calificar su experiencia. El sistema incluye tanto una interfaz para el cliente como un panel de administración para gestionar las operaciones.'
+        },
+        tools: ['React', 'Node.js', 'MySQL', 'Jenkins', 'PayPal Sandbox', 'Google Pay Sandbox', 'Tailwind CSS'],
+        role: {
+            en: 'Full Stack Developer',
+            es: 'Desarrollador Full Stack'
+        },
+        code: 'https://github.com/TeresaRide',
+        demo: 'https://teresa-ride-frontend.onrender.com/',
+        image: '/image/travel_dashboard.jpg',
+        features: {
+            en: [
+                'Vehicle reservation system (cars, vans, transportation services)',
+                'Simulated payment integration (PayPal & Google Pay - Sandbox)',
+                'Admin dashboard for managing trips and bookings',
+                'Customer interface for reservations and service interaction',
+                'Notification system for booking updates',
+                'Rating and review system after service completion',
+                'CI/CD automation pipelines via Jenkins'
+            ],
+            es: [
+                'Sistema de reserva de vehículos (autos, vans, servicios de transporte)',
+                'Integración de pagos simulados (PayPal y Google Pay - Sandbox)',
+                'Panel de administración para la gestión de viajes y reservas',
+                'Interfaz de cliente para reservas e interacción con el servicio',
+                'Sistema de notificaciones para actualizaciones de reservas',
+                'Sistema de calificación y reseñas tras finalizar el servicio',
+                'Automatización de pipelines CI/CD mediante Jenkins'
+            ]
+        }
     },
     {
         id: 3,
-        name: 'AI Powered Real Estate',
-        description: 'My team built an AI-based real estate app using Replicate API and OpenAI. We used Express, Typescript, OpenAI, Replicate, Stripe, and Mongoose to develop the API. We utilized NextJS, Formik, TailwindCSS, and other npm libraries for the UI. We have trained multiple AI assistants using the latest GPT model and integrated Replicate API for image processing. We added role-based auth, subscription plans, Cron job scheduling, and payment integration with Stripe.',
-        tools: ['React', 'Bootstrap', 'SCSS', 'Stripe', 'Express', 'TypeScript', 'MongoDB', 'Azure Blob', 'OpenAI API', 'Replicate AI', 'Cronjob', 'JWT'],
-        code: '',
-        role: 'Full Stack Developer',
+        name: {
+            en: 'Event-Driven Distributed System',
+            es: 'Sistema Distribuido Orientado a Eventos'
+        },
+        description: {
+            en: 'Distributed system with microservices in .NET, Python, and Node.js. Orchestrator to automate billing workflows, REST APIs for asynchronous communication, SQL Server for data management, and automatic PDF generation. Monitoring and event visualization with Power BI.',
+            es: 'Sistema distribuido con microservicios en .NET, Python y Node.js. Orquestador para automatizar flujos de facturación, APIs REST para comunicación asíncrona, SQL Server para gestión de datos y generación automática de PDFs. Monitoreo y visualización de eventos con Power BI.'
+        },
+        tools: ['.NET', 'Python', 'Node.js', 'SQL Server', 'Power BI', 'REST API', 'Microservices', 'Event-Driven'],
+        role: {
+            en: 'Backend Developer',
+            es: 'Desarrollador Backend'
+        },
+        code: 'https://github.com/Charlie-art-b/Event-Driven-Distributed-System/tree/main',
         demo: '',
-    },
-    {
-        id: 4,
-        name: 'Newsroom Management',
-        description: "My team and I developed a newspaper management dashboard application called Newsroom Management. As a front-end developer, I worked on creating the dashboard using NextJS, Material UI, Redux, Calendar, and other necessary npm libraries. We used React Redux to manage the application's state and React-hook-form and Sun Editor to handle forms.",
-        tools: ['NextJS', 'Material UI', 'Redux', 'Sun Editor', "Calendar"],
-        code: '',
-        demo: '',
-        role: 'Full Stack Developer',
+        image: '/image/event_driven_system.png',
+        features: {
+            en: [
+                'Distributed microservices architecture (.NET, Python, Node.js)',
+                'Workflow orchestrator to automate billing systems',
+                'REST APIs for asynchronous event-driven communications',
+                'SQL Server integration & automatic PDF receipt generator',
+                'Power BI dashboards for visual event tracking & monitoring'
+            ],
+            es: [
+                'Arquitectura distribuida de microservicios (.NET, Python, Node.js)',
+                'Orquestador de flujos para automatizar el sistema de facturación',
+                'APIs REST para comunicaciones asíncronas orientadas a eventos',
+                'Integración con SQL Server y generador automático de comprobantes en PDF',
+                'Paneles de Power BI para el seguimiento visual y monitoreo de eventos'
+            ]
+        }
     }
 ];
-
-
-// Do not remove any property.
-// Leave it blank instead as shown below
-
-// {
-//     id: 1,
-//     name: '',
-//     description: "",
-//     tools: [],
-//     role: '',
-//     code: '',
-//     demo: '',
-// },
