@@ -1,39 +1,28 @@
 export const experiences = [
   {
-    id: 2,
-    title: {
-      en: 'Full Stack Developer',
-      es: 'Desarrollador Full Stack'
-    },
-    company: "TeresaRide",
-    duration: {
-      en: "(Aug 2025 - Nov 2025)",
-      es: "(Ago 2025 - Nov 2025)"
-    },
-    link: "https://teresa-ride-frontend.onrender.com/"
-  },
-  {
     id: 1,
     title: {
-      en: 'Full Stack Developer',
-      es: 'Desarrollador Full Stack'
+      en: 'Software Engineer',
+      es: 'Ingeniero de Software'
     },
-    company: "Accounting System",
+    company: "Corrugados Altavista",
     duration: {
-      en: "(Jan 2026 - Mar 2026)",
-      es: "(Ene 2026 - Mar 2026)"
-    }
+      en: "(Aug 2026 - Dec 2026)",
+      es: "(Ago 2026 - Dic 2026)"
+    },
+    link: "https://bodega.caltavista.com"
   },
   {
-    id: 3,
+    id: 2,
     title: {
-      en: 'Backend Developer',
-      es: 'Desarrollador Backend'
+      en: 'AI Engineer - Personal Project',
+      es: 'Ingeniero de IA - Proyecto Personal'
     },
-    company: "Event-Driven Distributed System",
+    company: "MCP Reservations Agent",
     duration: {
-      en: "(Aug 2025 - Nov 2025)",
-      es: "(Ago 2025 - Nov 2025)"
-    }
+      en: "(Jan 2026 - Jun 2026)",
+      es: "(Ene 2026 - Jun 2026)"
+    },
+    link: "https://lnkd.in/p/gpwSxT9e"
   }
 ]

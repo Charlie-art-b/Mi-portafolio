@@ -2,12 +2,12 @@ export const personalData = {
   name: "CARLOS DANIEL ROBLES MONTENEGRO",
   profile: '/profile.jpg',
   designation: {
-    en: "Software Engineer",
-    es: "Ingeniero de Software"
+    en: "Software Engineer | Applied AI Engineer",
+    es: "Ingeniero de Software | Ingeniero de IA Aplicada"
   },
   description: {
-    en: "Business Informatics student with experience developing software solutions using REST APIs, microservices, and event-driven architectures. Experience in Agile Scrum environments and application of clean architecture and software design best practices. Interested in building efficient, scalable, and optimized systems that generate business value.",
-    es: "Estudiante de Informática Empresarial con experiencia desarrollando soluciones de software mediante REST APIs, microservicios y arquitecturas orientadas a eventos. Experiencia en entornos ágiles Scrum y aplicación de arquitectura limpia y buenas prácticas de diseño de software. Interesado en construir sistemas eficientes, escalables y optimizados que generen valor de negocio."
+    en: "Software Engineer with experience designing and implementing business and industrial software solutions. I have built end-to-end inventory systems with role-based access control, automated reporting, and QR code scanning to digitize operations. I also build applied AI solutions, including tool-using agents and RAG architectures for contextual information retrieval. Focused on maintainable, efficient solutions that deliver business value.",
+    es: "Ingeniero de software con experiencia en el diseño e implementación de soluciones empresariales e industriales. He desarrollado sistemas integrales de inventario con control de acceso por roles, reportería automatizada y lectura de códigos QR para digitalizar procesos operativos. Complemento mi perfil con inteligencia artificial aplicada, creando agentes con integración de herramientas y arquitecturas RAG para recuperación de información contextual. Enfocado en soluciones mantenibles, eficientes y orientadas a resultados de negocio."
   },
   email: 'carloarobles535@gmail.com',
   phone: '+506 6458-2529',

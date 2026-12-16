@@ -16,7 +16,7 @@ export const projectsData = [
         },
         code: '',
         demo: 'https://bodega.caltavista.com',
-        image: '/png/placeholder.png',
+        image: '/image/bodega_dashboard.png',
         features: {
             en: [
                 'REST API (Spring Boot, MySQL) with atomic transactions, full movement traceability, and role-based access (SSO with Keycloak)',
@@ -50,8 +50,8 @@ export const projectsData = [
             es: 'Desarrollador Full Stack'
         },
         code: '',
-        demo: 'https://mesa-ayuda.caltavista.com',
-        image: '/png/placeholder.png',
+        demo: 'https://mesa-ayuda.caltavista.com/',
+        image: '/image/mesa_ayuda_dashboard.png',
         features: {
             en: [
                 'Ticket lifecycle management with assignments, follow-ups, attachments, and status tracking',
@@ -105,6 +105,41 @@ export const projectsData = [
     {
         id: 4,
         name: {
+            en: 'Event-Driven Distributed System',
+            es: 'Sistema Distribuido Orientado a Eventos'
+        },
+        description: {
+            en: 'Distributed system with microservices in .NET, Python, and Node.js. Orchestrator to automate billing workflows, REST APIs for asynchronous communication, SQL Server for data management, and automatic PDF generation. Monitoring and event visualization with Power BI.',
+            es: 'Sistema distribuido con microservicios en .NET, Python y Node.js. Orquestador para automatizar flujos de facturación, APIs REST para comunicación asíncrona, SQL Server para gestión de datos y generación automática de PDFs. Monitoreo y visualización de eventos con Power BI.'
+        },
+        tools: ['.NET', 'Python', 'Node.js', 'SQL Server', 'Power BI', 'REST API', 'Microservices', 'Event-Driven'],
+        role: {
+            en: 'Backend Developer',
+            es: 'Desarrollador Backend'
+        },
+        code: 'https://github.com/Charlie-art-b/Event-Driven-Distributed-System/tree/main',
+        demo: '',
+        image: '/image/event_driven_system.png',
+        features: {
+            en: [
+                'Distributed microservices architecture (.NET, Python, Node.js)',
+                'Workflow orchestrator to automate billing systems',
+                'REST APIs for asynchronous event-driven communications',
+                'SQL Server integration & automatic PDF receipt generator',
+                'Power BI dashboards for visual event tracking & monitoring'
+            ],
+            es: [
+                'Arquitectura distribuida de microservicios (.NET, Python, Node.js)',
+                'Orquestador de flujos para automatizar el sistema de facturación',
+                'APIs REST para comunicaciones asíncronas orientadas a eventos',
+                'Integración con SQL Server y generador automático de comprobantes en PDF',
+                'Paneles de Power BI para el seguimiento visual y monitoreo de eventos'
+            ]
+        }
+    },
+    {
+        id: 5,
+        name: {
             en: 'Accounting System',
             es: 'Sistema Contable'
         },
@@ -136,7 +171,7 @@ export const projectsData = [
         }
     },
     {
-        id: 5,
+        id: 6,
         name: {
             en: 'Travel Agency System',
             es: 'Sistema de Agencia de Viajes (TeresaRide)'
@@ -169,41 +204,6 @@ export const projectsData = [
                 'Sistema de notificaciones para actualizaciones de reservas',
                 'Sistema de calificación y reseñas tras finalizar el servicio',
                 'Automatización de pipelines CI/CD mediante Jenkins'
-            ]
-        }
-    },
-    {
-        id: 6,
-        name: {
-            en: 'Event-Driven Distributed System',
-            es: 'Sistema Distribuido Orientado a Eventos'
-        },
-        description: {
-            en: 'Distributed system with microservices in .NET, Python, and Node.js. Orchestrator to automate billing workflows, REST APIs for asynchronous communication, SQL Server for data management, and automatic PDF generation. Monitoring and event visualization with Power BI.',
-            es: 'Sistema distribuido con microservicios en .NET, Python y Node.js. Orquestador para automatizar flujos de facturación, APIs REST para comunicación asíncrona, SQL Server para gestión de datos y generación automática de PDFs. Monitoreo y visualización de eventos con Power BI.'
-        },
-        tools: ['.NET', 'Python', 'Node.js', 'SQL Server', 'Power BI', 'REST API', 'Microservices', 'Event-Driven'],
-        role: {
-            en: 'Backend Developer',
-            es: 'Desarrollador Backend'
-        },
-        code: 'https://github.com/Charlie-art-b/Event-Driven-Distributed-System/tree/main',
-        demo: '',
-        image: '/image/event_driven_system.png',
-        features: {
-            en: [
-                'Distributed microservices architecture (.NET, Python, Node.js)',
-                'Workflow orchestrator to automate billing systems',
-                'REST APIs for asynchronous event-driven communications',
-                'SQL Server integration & automatic PDF receipt generator',
-                'Power BI dashboards for visual event tracking & monitoring'
-            ],
-            es: [
-                'Arquitectura distribuida de microservicios (.NET, Python, Node.js)',
-                'Orquestador de flujos para automatizar el sistema de facturación',
-                'APIs REST para comunicaciones asíncronas orientadas a eventos',
-                'Integración con SQL Server y generador automático de comprobantes en PDF',
-                'Paneles de Power BI para el seguimiento visual y monitoreo de eventos'
             ]
         }
     }

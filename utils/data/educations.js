@@ -6,57 +6,57 @@ export const educations = [
       es: "Bachillerato en Informática Empresarial"
     },
     duration: {
-      en: "2023 - Present",
-      es: "2023 - Presente"
+      en: "2023 - 2026",
+      es: "2023 - 2026"
     },
     institution: "Universidad de Costa Rica",
   },
   {
     id: 2,
     title: {
-      en: "EF SET English Certificate (B2 Upper Intermediate)",
-      es: "Certificado de Inglés EF SET (B2 Intermedio Alto)"
+      en: "Foundations of Business Intelligence",
+      es: "Fundamentos de Business Intelligence"
     },
     duration: {
-      en: "2023 - Present",
-      es: "2023 - Presente"
+      en: "2026",
+      es: "2026"
     },
-    institution: "EF SET",
+    institution: "Google",
   },
   {
     id: 3,
     title: {
-      en: "English for IT I",
-      es: "Inglés para TI I"
+      en: "EF SET English Certificate (B2 Upper Intermediate)",
+      es: "Certificado de Inglés EF SET (B2 Intermedio Alto)"
     },
     duration: {
-      en: "2023 - Present",
-      es: "2023 - Presente"
+      en: "2025",
+      es: "2025"
+    },
+    institution: "EF SET",
+  },
+  {
+    id: 4,
+    title: {
+      en: "English for IT 1",
+      es: "Inglés para TI 1"
+    },
+    duration: {
+      en: "2024",
+      es: "2024"
     },
     institution: "Cisco",
   },
   {
-    id: 4,
+    id: 5,
     title: {
       en: "Scrum Foundation Professional Certificate (SFPC)",
       es: "Certificado Profesional Scrum Foundation (SFPC)"
     },
     duration: {
-      en: "2023 - Present",
-      es: "2023 - Presente"
+      en: "2024",
+      es: "2024"
     },
     institution: "CertiProf",
-  },
-  {
-    id: 5,
-    title: {
-      en: "AZ-104 Microsoft Azure Administrator - Exam Preparation",
-      es: "AZ-104 Administrador de Microsoft Azure - Preparación para Examen"
-    },
-    duration: {
-      en: "2023 - Present",
-      es: "2023 - Presente"
-    },
-    institution: "Udemy",
   }
 ]
